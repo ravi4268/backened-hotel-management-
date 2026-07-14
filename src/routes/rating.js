@@ -1,18 +1,18 @@
 const express = require("express");
+
 const router = express.Router();
 
 const {
-  createRating,
-  getRatings,
-  getRatingById,
-  updateRating,
-  deleteRating,
-} = require("../controllers/ratingController");
+createRating,
+getRatings
 
-router.post("/", createRating);
-router.get("/", getRatings);
-router.get("/:id", getRatingById);
-router.put("/:id", updateRating);
-router.delete("/:id", deleteRating);
+}=require("../controllers/ratingController");
+
+
+
+router.post("/",createRating);
+router.get("/",getRatings);
+
+
 
 module.exports = router;

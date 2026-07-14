@@ -1,11 +1,14 @@
-const express = require("express");
-const router = express.Router();
-const controller = require("../controllers/gameController");
+const express=require("express");
+const router=express.Router();
 
-router.post("/", controller.createGameZone);
-router.get("/", controller.getGameZones);
-router.get("/:id", controller.getGameZoneById);
-router.put("/:id", controller.updateGameZone);
-router.delete("/:id", controller.deleteGameZone);
+const{
+createGame,
+getGames,
+deleteGame
+}=require("../controllers/gameController");
 
-module.exports = router;
+router.post("/",createGame);
+router.get("/",getGames);
+router.delete("/:id",deleteGame);
+
+module.exports=router;

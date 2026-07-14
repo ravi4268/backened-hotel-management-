@@ -4,8 +4,9 @@ const createGuest = async (req, res) => {
   try {
     const data = await Guest.create(req.body);
 
-    res.status(201).json({
+    res.status(200).json({
       success: true,
+      message: "Guest created successfully",
       data,
     });
   } catch (error) {
@@ -57,14 +58,13 @@ const getGuestById = async (req, res) => {
 
 const updateGuest = async (req, res) => {
   try {
-    const data = await Guest.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true }
-    );
+    const data = await Guest.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+    });
 
     res.status(200).json({
       success: true,
+      message: "Guest updated successfully",
       data,
     });
   } catch (error) {
@@ -92,9 +92,9 @@ const deleteGuest = async (req, res) => {
 };
 
 module.exports = {
-    createGuest,
-    getGuests,
-    getGuestById,
-    updateGuest,
-    deleteGuest
-}
+  createGuest,
+  getGuests,
+  getGuestById,
+  updateGuest,
+  deleteGuest,
+};

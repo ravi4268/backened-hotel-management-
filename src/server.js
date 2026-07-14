@@ -1,80 +1,55 @@
-require("dotenv").config();
-
 const express = require("express");
 const cors = require("cors");
+const mongoose = require("mongoose");
+const path = require("path");
 
-const connectDB = require("./config/db");
+const roomRoutes = require("./routes/rooms");
+const guestRoutes = require("./routes/guest");
+const parkingRoutes = require("./routes/parking");
+const contactRoutes = require("./routes/contact");
+const galleryRoutes = require("./routes/mediagallery");
+const ratingRoutes = require("./routes/rating");
+const locationRoutes = require("./routes/hotellocation");
+const pickDropRoutes = require("./routes/pickDrop");
+const gamePlaceRoutes = require("./routes/game");
+
+// ✅ Rooftop Routes Import
+const rooftopRoutes = require("./routes/rooftopclub");
+const bathroomSuiteRoutes = require("./routes/bathroomsuite");
 
 const app = express();
 
-connectDB();
-
 app.use(cors());
-
 app.use(express.json());
 
-app.use(express.urlencoded({ extended: true }));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-// Handle invalid JSON from client requests
-app.use((error, req, res, next) => {
-    if (error instanceof SyntaxError && error.status === 400 && "body" in error) {
-        return res.status(400).json({
-            success: false,
-            message: "Invalid JSON payload",
-            error: error.message,
-        });
-    }
-    next(error);
-});
+mongoose
+  .connect("mongodb://127.0.0.1:27017/hotel")
+  .then(() => console.log("✅ MongoDB Connected"))
+  .catch((err) => console.log(err));
 
-app.use("/api/users", require("./routes/users"));
-app.use("/api/rooms", require("./routes/rooms"));
-app.use("/api/bookings", require("./routes/booking"));
-app.use("/api/ratings", require("./routes/rating"));
-app.use("/api/parking", require("./routes/parking"));
-app.use("/api/mediagallery", require("./routes/mediagallery"));
-app.use("/api/hotellocation", require("./routes/hotellocation"));
-app.use("/api/guests", require("./routes/guest"));
-app.use("/api/gamezone", require("./routes/game"));
-app.use("/api/contact", require("./routes/contact"));
-app.use("/api/cctv", require("./routes/cctv"));
-app.use("/api/rooftopclub", require("./routes/rooftopclub"));
-app.use("/api/bathroomsuite", require("./routes/bathroomsuite"));
-app.use("/api/pickdrop", require("./routes/pickdrop"));
-app.use("/api/auth", require("./routes/auth"));
+// API Routes
+app.use("/api", roomRoutes);
+app.use("/api/guests", guestRoutes);
+app.use("/api/parking", parkingRoutes);
+app.use("/api/contact", contactRoutes);
+app.use("/api/gallery", galleryRoutes);
+app.use("/api/rating", ratingRoutes);
+app.use("/api/location", locationRoutes);
+app.use("/api/pickdrop", pickDropRoutes);
+app.use("/api/gameplace", gamePlaceRoutes);
 
+// ✅ Rooftop API
+app.use("/api/rooftop", rooftopRoutes);
+app.use("/api/bathroom-suites",bathroomSuiteRoutes);
 app.get("/", (req, res) => {
-    res.json({
-        success: true,
-        message: "Hotel Management API Running Successfully"
-    });
+  res.status(200).json({
+    success: true,
+    message: "Backend running successfully"
+  });
 });
 
-app.use((req, res) => {
-    res.status(404).json({
-        success: false,
-        message: "Route Not Found"
-    });
+app.listen(3001, () => {
+  console.log("🚀 Server running on http://localhost:3001");
 });
-
-const requestedPort = Number(process.env.PORT) || 5000;
-
-const startServer = (port) => {
-    const server = app.listen(port, () => {
-        console.log(`🚀 Server Running On Port ${port}`);
-    });
-
-    server.on("error", (error) => {
-        if (error.code === "EADDRINUSE") {
-            const nextPort = port + 1;
-            console.log(`Port ${port} is busy. Trying ${nextPort}...`);
-            startServer(nextPort);
-            return;
-        }
-
-        console.error(error);
-        process.exit(1);
-    });
-};
-
-startServer(requestedPort);

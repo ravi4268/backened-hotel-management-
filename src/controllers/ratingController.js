@@ -1,100 +1,70 @@
 const Rating = require("../models/Rating");
 
-const createRating = async (req, res) => {
-  try {
-    const rating = await Rating.create(req.body);
 
-    res.status(201).json({
-      success: true,
-      data: rating,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
 
-const getRatings = async (req, res) => {
-  try {
-    const ratings = await Rating.find().populate("user_id");
+const createRating = async(req,res)=>{
 
-    res.status(200).json({
-      success: true,
-      data: ratings,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
+try{
 
-const getRatingById = async (req, res) => {
-  try {
-    const rating = await Rating.findById(req.params.id);
+const data = await Rating.create(req.body);
 
-    if (!rating) {
-      return res.status(404).json({
-        success: false,
-        message: "Rating not found",
-      });
-    }
 
-    res.status(200).json({
-      success: true,
-      data: rating,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
+res.status(201).json({success:true,data:data});
 
-const updateRating = async (req, res) => {
-  try {
-    const rating = await Rating.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true }
-    );
 
-    res.status(200).json({
-      success: true,
-      data: rating,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
+}catch(error){
 
-const deleteRating = async (req, res) => {
-  try {
-    await Rating.findByIdAndDelete(req.params.id);
+res.status(500).json({
 
-    res.status(200).json({
-      success: true,
-      message: "Rating deleted successfully",
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
-  }
-};
+    success:false,
 
-module.exports ={
-  createRating,
-  getRatings,
-  getRatingById,
-  updateRating,
-  deleteRating
+    message:error.message
+
+});
+
 }
+
+};
+
+
+
+
+// Get All Rating
+
+const getRatings = async(req,res)=>{
+
+try{
+
+
+const data = await Rating.find();
+
+
+res.status(200).json({
+
+success:true,
+
+data:data
+
+});
+
+
+}catch(error){
+
+res.status(500).json({
+
+success:false,
+
+message:error.message
+
+});
+
+}
+
+};
+
+
+
+module.exports={
+createRating,
+getRatings
+};

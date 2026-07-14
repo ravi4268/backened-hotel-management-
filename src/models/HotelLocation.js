@@ -1,17 +1,18 @@
 const mongoose = require("mongoose");
 
-const hotelLocationSchema = new mongoose.Schema(
-{
-    address:String,
-    city:String,
-    state:String,
-    country:String,
-    latitude:Number,
-    longitude:Number
-},
-{
-    timestamps:true
-}
+const locationSchema = new mongoose.Schema(
+  {
+    hotelName: String,
+    address: String,
+    city: String,
+    state: String,
+    country: String,
+    pincode: String,
+    mapUrl: String
+  },
+  {
+    timestamps: true
+  }
 );
 
-module.exports = mongoose.model("HotelLocation",hotelLocationSchema);
+module.exports = mongoose.model("Location", locationSchema);

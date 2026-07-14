@@ -2,16 +2,25 @@ const mongoose = require("mongoose");
 
 const ratingSchema = new mongoose.Schema(
 {
-    user_id:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"User"
+    hotelName:{
+        type:String,
+        required:true
     },
-    rating:Number,
-    review:String
+
+    rating:{
+        type:Number,
+        required:true
+    },
+
+    review:{
+        type:String,
+        default:""
+    }
 },
 {
     timestamps:true
 }
 );
 
-module.exports = mongoose.model("Rating",ratingSchema);
+
+module.exports = mongoose.model("Rating", ratingSchema);

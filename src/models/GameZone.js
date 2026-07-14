@@ -1,14 +1,14 @@
 const mongoose = require("mongoose");
 
-const gameZoneSchema = new mongoose.Schema(
+const gamePlaceSchema = new mongoose.Schema(
 {
-    game_name:String,
-    price:Number,
-    description:String
+    title: String,
+    image: String,
+    desc: String
 },
 {
-    timestamps:true
+    timestamps: true
 }
 );
 
-module.exports = mongoose.model("GameZone",gameZoneSchema);
+module.exports = mongoose.model("GamePlace", gamePlaceSchema);
